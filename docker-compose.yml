@@ -1,0 +1,28 @@
+# Starts PolicyPilot as 2 containers from the same image (D78):
+#   api -> FastAPI on http://localhost:8000      ui -> Streamlit on http://localhost:8501
+services:
+  api:
+    build: .
+    image: policypilot:local
+    env_file: .env                 # passwords come from your PC at start time; they are NOT inside the image
+    ports:
+      - "8000:8000"
+    healthcheck:                   # "healthy" only when /health answers
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  ui:
+    build: .
+    image: policypilot:local       # same image, different command
+    command: streamlit run policypilot/ui/app.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      POLICYPILOT_API: http://api:8000   # inside Docker, the API is reached by its service name "api"
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy       # start the UI only after the API is ready
+    # no env_file: the UI never needs the database or API keys

@@ -1,0 +1,8 @@
+# Packages for the automatic test run on GitHub (D86). Same pinned versions as the Docker image,
+# plus what the tests themselves import. torch (CPU-only) is installed first by the workflow.
+-r requirements-docker.txt
+pytest==9.2.0
+openpyxl==3.1.5
+pypdf==7.3.1
+boto3==1.44.23
+ragas==0.4.4

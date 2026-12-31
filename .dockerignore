@@ -1,0 +1,25 @@
+# Never send these into the image (D78)
+# Secrets - passed in at run time instead (docker-compose env_file / Cloud Run settings)
+.env
+.env.*
+
+# Local Python environment - the image installs its own packages
+.venv/
+
+# PDFs, evaluation sheets, backups - not needed to answer questions (chunks are in Supabase)
+data/
+*.zip
+*.xlsx
+*.csv
+freeze.txt
+
+# Tests and evaluation scripts - run on the laptop, not in production
+tests/
+evaluation/
+.pytest_cache/
+
+# Caches and editor folders
+**/__pycache__/
+*.pyc
+.git/
+.vscode/
