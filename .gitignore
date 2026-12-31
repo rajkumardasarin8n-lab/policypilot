@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------- PolicyPilot (D86) ----------
+# Insurer PDFs: public documents, but not ours to redistribute
+data/raw/
+*.pdf
+
+# Backups and local scratch files
+*.zip
+freeze.txt
+pp040_chunks.txt
+why_missed_*.txt
+
+# Evaluation working files (the scripts re-create them). Final reports + review.csv are kept.
+data/eval/results_*.csv
+data/eval/dataset_results_*.xlsx
+data/eval/final/answers.jsonl
+data/eval/final/scores.jsonl
+
+# Any other .env variant holds secrets too - only the example file is shared
+.env.*
+!.env.example
+# Text extracted from insurer PDFs during learning (same content as the PDFs)
+learn/*.txt

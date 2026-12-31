@@ -1,0 +1,9 @@
+id,dimension,score,note
+PP-042,faithfulness,2,"Judge failure: the answer repeats its cited chunk (prospectus p.1-4, Section I liability) almost word for word; RAGAS gave 0.0."
+PP-055,abstention,2,"Correct behaviour: used ICICI Lombard's OWN clause (36 months, cited) and contrasted National's 48 months instead of transferring it."
+PP-005,completeness,1,"Too strict at 0: both room definitions are correct and complete; only the 'hospital room names vary, policy definitions govern' note is missing (minor omission)."
+PP-024,retrieval,2,"Dataset page label: the same 60/180-day facts were retrieved from p.19 of the expected PDF (dataset says p.1)."
+PP-024,citation,2,"Dataset page label: cited p.19 of the expected PDF, which states the same 60/180-day periods."
+PP-037,retrieval,2,"Dataset page label: the peril list was retrieved from p.3 of the expected wording (dataset says p.1)."
+PP-037,citation,2,"Dataset page label: cited p.3 of the expected wording, which lists the same perils."
+PP-037,isolation,2,"Not contamination: the second cited document is the SAME ICICI Lombard Private Car product's prospectus."

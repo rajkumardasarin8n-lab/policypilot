@@ -1,0 +1,4 @@
+# Evaluation tools - installed on your LAPTOP only, never in the Docker image (learn/ is in .dockerignore). D82.
+# Install WITH your freeze file as constraints, so nothing already working gets a different version:
+#   .venv\Scripts\python.exe -m pip install -c freeze.txt -r requirements-eval.txt
+ragas==0.4.4

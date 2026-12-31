@@ -1,0 +1,923 @@
+[
+ {
+  "id": "Q01",
+  "type": "text",
+  "question": "What is the waiting period for pre-existing diseases in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf",
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    7,
+    8
+   ],
+   "star_comprehensive_prospectus.pdf": [
+    8
+   ]
+  },
+  "answer": "36 months of continuous coverage (Code Excl 01); reduced to 12 months only if the optional buy-back cover is taken.",
+  "must": [
+   [
+    "36 months"
+   ]
+  ],
+  "source": "excluded until the expiry of 36 months of continuous coverage"
+ },
+ {
+  "id": "Q02",
+  "type": "text",
+  "question": "Is cataract treatment covered in the first year of Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf",
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    8
+   ],
+   "star_comprehensive_prospectus.pdf": [
+    8
+   ]
+  },
+  "answer": "No. Cataract is a specified disease excluded until 24 months of continuous coverage (Code Excl 02).",
+  "must": [
+   [
+    "24 months"
+   ]
+  ],
+  "source": "excluded until the expiry of 24 months ... Treatment of Cataract"
+ },
+ {
+  "id": "Q03",
+  "type": "text",
+  "question": "What is the grace period for monthly instalment premium in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf",
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    11
+   ],
+   "star_comprehensive_prospectus.pdf": [
+    12
+   ]
+  },
+  "answer": "15 days for the monthly instalment option (30 days for quarterly/half-yearly).",
+  "must": [
+   [
+    "15 days",
+    "fifteen days"
+   ]
+  ],
+  "source": "For monthly instalment option: Grace Period of 15 days"
+ },
+ {
+  "id": "Q04",
+  "type": "text",
+  "question": "What is the air ambulance limit in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf",
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    3
+   ],
+   "star_comprehensive_prospectus.pdf": [
+    1
+   ]
+  },
+  "answer": "Up to Rs.2,50,000 per hospitalization, not exceeding Rs.5,00,000 per policy period.",
+  "must": [
+   [
+    "2,50,000"
+   ],
+   [
+    "5,00,000"
+   ]
+  ],
+  "source": "up to Rs.2,50,000/- per hospitalization not exceeding Rs.5,00,000/- per policy period"
+ },
+ {
+  "id": "Q05",
+  "type": "text",
+  "question": "Is there a co-payment in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf",
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    10
+   ],
+   "star_comprehensive_prospectus.pdf": [
+    12
+   ]
+  },
+  "answer": "Yes, 10% of each claim for insured persons whose age at entry is 61 years or above; not for those who joined before 61 and renew continuously.",
+  "must": [
+   [
+    "10%"
+   ],
+   [
+    "61"
+   ]
+  ],
+  "source": "co-payment of 10% of each and every claim amount ... age at the time of entry is 61 years and above"
+ },
+ {
+  "id": "Q06",
+  "type": "text",
+  "question": "What is the waiting period for bariatric surgery in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf",
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    4
+   ],
+   "star_comprehensive_prospectus.pdf": [
+    3
+   ]
+  },
+  "answer": "36 months from the first commencement of the policy.",
+  "must": [
+   [
+    "36 months"
+   ]
+  ],
+  "source": "subject to a waiting period of 36 months"
+ },
+ {
+  "id": "Q07",
+  "type": "table",
+  "question": "What is the hospital cash benefit per day for a sum insured of 5 lakhs in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    4
+   ]
+  },
+  "answer": "Rs.500 per day (maximum 7 days per occurrence, 120 days per policy period).",
+  "must": [
+   [
+    "500"
+   ]
+  ],
+  "source": "table: 5,00,000/- 500/-"
+ },
+ {
+  "id": "Q08",
+  "type": "text",
+  "question": "What is the moratorium period in Star Comprehensive policy?",
+  "files": [
+   "star_comprehensive_wording.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_wording.pdf": [
+    11
+   ]
+  },
+  "answer": "Sixty continuous months of coverage; after that no claim can be contested except for proven fraud, non-disclosure, misrepresentation and policy exclusions.",
+  "must": [
+   [
+    "sixty",
+    "60 months"
+   ]
+  ],
+  "source": "After completion of sixty continuous months of coverage"
+ },
+ {
+  "id": "Q09",
+  "type": "table",
+  "question": "What is the one year premium excluding tax for a single adult aged 35 (plan 1A) with 5 lakh sum insured in Star Comprehensive?",
+  "files": [
+   "star_comprehensive_prospectus.pdf"
+  ],
+  "pages": {
+   "star_comprehensive_prospectus.pdf": [
+    15
+   ]
+  },
+  "answer": "Rs.7,576 (plan 1A, age band 3m-35, sum insured 5,00,000).",
+  "must": [
+   [
+    "7,576"
+   ]
+  ],
+  "source": "PREMIUM CHART ... 1A 3m-35 7,576"
+ },
+ {
+  "id": "Q10",
+  "type": "text",
+  "question": "What is the waiting period for maternity in Star Health Assure?",
+  "files": [
+   "star_health_assure_wording.pdf"
+  ],
+  "pages": {
+   "star_health_assure_wording.pdf": [
+    6,
+    12
+   ]
+  },
+  "answer": "24 months from first commencement; delivery expenses up to 10% of the sum insured.",
+  "must": [
+   [
+    "24 months"
+   ]
+  ],
+  "source": "Delivery Expenses ... subject to a waiting period of 24 months"
+ },
+ {
+  "id": "Q11",
+  "type": "text",
+  "question": "Is there a co-payment in Star Health Assure and who does it apply to?",
+  "files": [
+   "star_health_assure_wording.pdf"
+  ],
+  "pages": {
+   "star_health_assure_wording.pdf": [
+    10,
+    2
+   ]
+  },
+  "answer": "10% of each claim, only for insured persons whose age at entry is 61 years or above.",
+  "must": [
+   [
+    "10%"
+   ],
+   [
+    "61"
+   ]
+  ],
+  "source": "co-payment of 10% ... whose age at the time of entry is 61 years and above"
+ },
+ {
+  "id": "Q12",
+  "type": "text",
+  "question": "What is the waiting period for pre-existing diseases in HDFC ERGO Optima Secure?",
+  "files": [
+   "hdfc_ergo_optima_secure_wording.pdf"
+  ],
+  "pages": {
+   "hdfc_ergo_optima_secure_wording.pdf": [
+    17
+   ]
+  },
+  "answer": "36 months of continuous coverage (unless specified otherwise in the policy schedule).",
+  "must": [
+   [
+    "36 months"
+   ]
+  ],
+  "source": "excluded until the expiry of 36 months (Unless specified otherwise in the Policy Schedule)"
+ },
+ {
+  "id": "Q13",
+  "type": "text",
+  "question": "What is the specified disease waiting period in HDFC ERGO Optima Secure?",
+  "files": [
+   "hdfc_ergo_optima_secure_wording.pdf"
+  ],
+  "pages": {
+   "hdfc_ergo_optima_secure_wording.pdf": [
+    17
+   ]
+  },
+  "answer": "24 months of continuous coverage (Code Excl02); not applicable to accidents.",
+  "must": [
+   [
+    "24 months"
+   ]
+  ],
+  "source": "Excl02 ... excluded until the expiry of 24 months"
+ },
+ {
+  "id": "Q14",
+  "type": "text",
+  "question": "How much sum insured does the Automatic Restore Benefit add in HDFC ERGO Optima Secure?",
+  "files": [
+   "hdfc_ergo_optima_secure_wording.pdf"
+  ],
+  "pages": {
+   "hdfc_ergo_optima_secure_wording.pdf": [
+    11
+   ]
+  },
+  "answer": "100% of the Base Sum Insured.",
+  "must": [
+   [
+    "100%"
+   ]
+  ],
+  "source": "shall instantly add 100% of the Base Sum Insured"
+ },
+ {
+  "id": "Q15",
+  "type": "text",
+  "question": "Does Care Supreme cover air ambulance?",
+  "files": [
+   "care_supreme_terms.pdf"
+  ],
+  "pages": {
+   "care_supreme_terms.pdf": [
+    16
+   ]
+  },
+  "answer": "Yes, as an Optional Benefit (Air Ambulance cover): up to the amount in the policy schedule, within India, if the treating doctor certifies it is needed.",
+  "must": [
+   [
+    "optional"
+   ]
+  ],
+  "source": "3.2.14 Air Ambulance cover ... this Optional Benefit"
+ },
+ {
+  "id": "Q16",
+  "type": "text",
+  "question": "What is the waiting period for pre-existing diseases in Care Supreme?",
+  "files": [
+   "care_supreme_terms.pdf"
+  ],
+  "pages": {
+   "care_supreme_terms.pdf": [
+    16
+   ]
+  },
+  "answer": "48 months of continuous coverage.",
+  "must": [
+   [
+    "48 months"
+   ]
+  ],
+  "source": "excluded until the expiry of 48 months of continuous coverage"
+ },
+ {
+  "id": "Q17",
+  "type": "text",
+  "question": "Is there an initial waiting period in Care Supreme?",
+  "files": [
+   "care_supreme_terms.pdf"
+  ],
+  "pages": {
+   "care_supreme_terms.pdf": [
+    17
+   ]
+  },
+  "answer": "Yes, 30 days from the first policy commencement, except claims due to an accident.",
+  "must": [
+   [
+    "30 days"
+   ]
+  ],
+  "source": "within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident"
+ },
+ {
+  "id": "Q18",
+  "type": "text",
+  "question": "What is the cataract limit in ICICI Lombard Arogya Sanjeevani policy?",
+  "files": [
+   "icici_lombard_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "icici_lombard_arogya_sanjeevani.pdf": [
+    11,
+    33
+   ]
+  },
+  "answer": "25% of sum insured or Rs.40,000, whichever is lower, per eye in one policy year.",
+  "must": [
+   [
+    "25%"
+   ],
+   [
+    "40,000"
+   ]
+  ],
+  "source": "limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye"
+ },
+ {
+  "id": "Q19",
+  "type": "text",
+  "question": "What is the room rent limit in Go Digit Arogya Sanjeevani?",
+  "files": [
+   "go_digit_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "go_digit_arogya_sanjeevani.pdf": [
+    6,
+    19
+   ]
+  },
+  "answer": "2% of the sum insured, maximum Rs.5,000 per day.",
+  "must": [
+   [
+    "2%"
+   ],
+   [
+    "5000"
+   ]
+  ],
+  "source": "up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+ },
+ {
+  "id": "Q20",
+  "type": "text",
+  "question": "What is the co-payment in National Insurance Arogya Sanjeevani?",
+  "files": [
+   "national_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "national_arogya_sanjeevani.pdf": [
+    9
+   ]
+  },
+  "answer": "5% on each and every claim.",
+  "must": [
+   [
+    "5%"
+   ]
+  ],
+  "source": "subject to a Copayment of 5 %"
+ },
+ {
+  "id": "Q21",
+  "type": "text",
+  "question": "What is the co-payment in SBI General Arogya Sanjeevani?",
+  "files": [
+   "sbi_general_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "sbi_general_arogya_sanjeevani.pdf": [
+    19,
+    2
+   ]
+  },
+  "answer": "5% on each and every claim.",
+  "must": [
+   [
+    "5%"
+   ]
+  ],
+  "source": "subject to a Co-payment of 5%"
+ },
+ {
+  "id": "Q22",
+  "type": "cross_page",
+  "question": "What is the cataract limit in Universal Sompo Arogya Sanjeevani?",
+  "files": [
+   "universal_sompo_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "universal_sompo_arogya_sanjeevani.pdf": [
+    10,
+    11,
+    29
+   ]
+  },
+  "answer": "25% of sum insured or Rs.40,000, whichever is lower, per eye in one policy year (the clause starts on page 10 and continues on page 11).",
+  "must": [
+   [
+    "25%"
+   ],
+   [
+    "40,000"
+   ]
+  ],
+  "source": "D.3. Cataract Treatment ... 25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye"
+ },
+ {
+  "id": "Q23",
+  "type": "text",
+  "question": "What is the road ambulance limit in Liberty General Arogya Sanjeevani?",
+  "files": [
+   "liberty_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "liberty_arogya_sanjeevani.pdf": [
+    2,
+    22
+   ]
+  },
+  "answer": "Up to Rs.2,000 per hospitalisation.",
+  "must": [
+   [
+    "2000"
+   ]
+  ],
+  "source": "road Ambulance subject to a maximum of Rs.2000/- per hospitalisation"
+ },
+ {
+  "id": "Q24",
+  "type": "text",
+  "question": "What is the waiting period for pre-existing diseases in Aditya Birla Arogya Sanjeevani?",
+  "files": [
+   "aditya_birla_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "aditya_birla_arogya_sanjeevani.pdf": [
+    6
+   ]
+  },
+  "answer": "36 months of continuous coverage.",
+  "must": [
+   [
+    "36 months"
+   ]
+  ],
+  "source": "excluded until the expiry of 36 months of continuous coverage"
+ },
+ {
+  "id": "Q25",
+  "type": "text",
+  "question": "What sum insured can I choose in New India Assurance Arogya Sanjeevani?",
+  "files": [
+   "new_india_arogya_sanjeevani_prospectus.pdf"
+  ],
+  "pages": {
+   "new_india_arogya_sanjeevani_prospectus.pdf": [
+    3
+   ]
+  },
+  "answer": "From Rs.50,000 to Rs.10 lakhs, in multiples of 50,000.",
+  "must": [
+   [
+    "50,000"
+   ]
+  ],
+  "source": "Sum Insured ranging from Rs. 50,000 to Ten Lakhs (in multiples of 50,000)"
+ },
+ {
+  "id": "Q26",
+  "type": "text",
+  "question": "What is the road ambulance limit in ICICI Lombard Arogya Sanjeevani?",
+  "files": [
+   "icici_lombard_arogya_sanjeevani.pdf"
+  ],
+  "pages": {
+   "icici_lombard_arogya_sanjeevani.pdf": [
+    11
+   ]
+  },
+  "answer": "Up to Rs.2,000 per hospitalization.",
+  "must": [
+   [
+    "2000"
+   ]
+  ],
+  "source": "road Ambulance subject to a maximum of Rs.2000/- per hospitalization"
+ },
+ {
+  "id": "Q27",
+  "type": "text",
+  "question": "What is the free look period in HDFC Life Click 2 Protect Supreme Plus?",
+  "files": [
+   "hdfc_life_c2p_supreme_plus_cis.pdf",
+   "hdfc_life_c2p_supreme_plus_policy_bond.pdf"
+  ],
+  "pages": {
+   "hdfc_life_c2p_supreme_plus_cis.pdf": [
+    2
+   ],
+   "hdfc_life_c2p_supreme_plus_policy_bond.pdf": [
+    1
+   ]
+  },
+  "answer": "30 days from the date of receipt of the policy.",
+  "must": [
+   [
+    "30 days"
+   ]
+  ],
+  "source": "You have a free look period of 30 days from the date of receipt of the Policy"
+ },
+ {
+  "id": "Q28",
+  "type": "text",
+  "question": "What happens if the life assured dies by suicide within 12 months in HDFC Life Click 2 Protect Supreme Plus?",
+  "files": [
+   "hdfc_life_c2p_supreme_plus_policy_bond.pdf"
+  ],
+  "pages": {
+   "hdfc_life_c2p_supreme_plus_policy_bond.pdf": [
+    42
+   ]
+  },
+  "answer": "The nominee gets at least 80% of total premiums paid or the surrender value, whichever is higher, provided the policy is in force.",
+  "must": [
+   [
+    "80%"
+   ]
+  ],
+  "source": "entitled to at least 80% of the Total Premiums Paid ... or the Surrender Value"
+ },
+ {
+  "id": "Q29",
+  "type": "table",
+  "question": "What is the minimum age at entry for HDFC Life Click 2 Protect Supreme?",
+  "files": [
+   "hdfc_life_c2p_supreme_brochure.pdf"
+  ],
+  "pages": {
+   "hdfc_life_c2p_supreme_brochure.pdf": [
+    2
+   ]
+  },
+  "answer": "18 years.",
+  "must": [
+   [
+    "18"
+   ]
+  ],
+  "source": "table: Min. Age at Entry 18 years"
+ },
+ {
+  "id": "Q30",
+  "type": "text",
+  "question": "What is the minimum entry age for LIC Tech Term?",
+  "files": [
+   "lic_tech_term_brochure.pdf"
+  ],
+  "pages": {
+   "lic_tech_term_brochure.pdf": [
+    1
+   ]
+  },
+  "answer": "18 years (last birthday); maximum entry age 65.",
+  "must": [
+   [
+    "18"
+   ]
+  ],
+  "source": "Minimum Age at entry : [18] years (Last Birthday)"
+ },
+ {
+  "id": "Q31",
+  "type": "text",
+  "question": "What is the minimum basic sum assured for LIC Tech Term?",
+  "files": [
+   "lic_tech_term_brochure.pdf"
+  ],
+  "pages": {
+   "lic_tech_term_brochure.pdf": [
+    1
+   ]
+  },
+  "answer": "Rs.50,00,000 (no maximum limit).",
+  "must": [
+   [
+    "50,00,000"
+   ]
+  ],
+  "source": "Minimum Basic Sum Assured : Rs. 50,00,000/-"
+ },
+ {
+  "id": "Q32",
+  "type": "text",
+  "question": "What is the compulsory deductible in the ICICI Lombard private car package policy?",
+  "files": [
+   "icici_lombard_private_car_cis.pdf",
+   "icici_lombard_private_car_wording.pdf",
+   "icici_lombard_private_car_prospectus.pdf"
+  ],
+  "pages": {
+   "icici_lombard_private_car_cis.pdf": [
+    3
+   ],
+   "icici_lombard_private_car_wording.pdf": [],
+   "icici_lombard_private_car_prospectus.pdf": []
+  },
+  "answer": "Rs.1,000 for cars up to 1500 cc (or EVs under 65 kW); Rs.2,000 above 1500 cc (or EVs above 65 kW).",
+  "must": [
+   [
+    "1000"
+   ],
+   [
+    "2000"
+   ]
+  ],
+  "source": "₹1000 ... up to 1500 cc ... ₹2000 ... over 1500"
+ },
+ {
+  "id": "Q33",
+  "type": "text",
+  "question": "What depreciation applies to rubber and plastic parts in the ICICI Lombard private car package policy?",
+  "files": [
+   "icici_lombard_private_car_wording.pdf",
+   "icici_lombard_bundled_private_car_wording.pdf"
+  ],
+  "pages": {
+   "icici_lombard_private_car_wording.pdf": [
+    3
+   ],
+   "icici_lombard_bundled_private_car_wording.pdf": [
+    3
+   ]
+  },
+  "answer": "50% for rubber/nylon/plastic parts, tyres and tubes, batteries and air bags (fibre glass 30%, glass nil).",
+  "must": [
+   [
+    "50%"
+   ]
+  ],
+  "source": "For all rubber/nylon/plastic parts, tyres and tubes, batteries and air bags-50%"
+ },
+ {
+  "id": "Q34",
+  "type": "text",
+  "question": "Is damage caused by overloading covered under the ICICI Lombard goods carrying vehicle policy?",
+  "files": [
+   "icici_lombard_goods_vehicle_wording.pdf"
+  ],
+  "pages": {
+   "icici_lombard_goods_vehicle_wording.pdf": [
+    1
+   ]
+  },
+  "answer": "No. Damage caused by overloading or strain of the insured vehicle is excluded.",
+  "must": [
+   [
+    "overload"
+   ]
+  ],
+  "source": "nor for damage caused by overloading or strain of the insured vehicle"
+ },
+ {
+  "id": "Q35",
+  "type": "text",
+  "question": "For how long is own damage covered in the ICICI Lombard bundled private car policy?",
+  "files": [
+   "icici_lombard_bundled_private_car_wording.pdf"
+  ],
+  "pages": {
+   "icici_lombard_bundled_private_car_wording.pdf": [
+    1
+   ]
+  },
+  "answer": "One year from the risk start date; third-party (Act) liability is covered for three years.",
+  "must": [
+   [
+    "one year",
+    "1 year"
+   ]
+  ],
+  "source": "Section IV (Own Damage) for one year ... Act Liability for three years"
+ },
+ {
+  "id": "Q36",
+  "type": "text",
+  "question": "Are tyres and tubes covered in the ICICI Lombard miscellaneous vehicle policy?",
+  "files": [
+   "icici_lombard_misc_vehicle_wording.pdf"
+  ],
+  "pages": {
+   "icici_lombard_misc_vehicle_wording.pdf": [
+    1,
+    11,
+    12
+   ]
+  },
+  "answer": "Depends on the endorsement: Section I covers tyres/tubes only if the vehicle is damaged at the same time, limited to 50% of replacement (p1); but IMT.21 (all commercial vehicles except taxis/two-wheelers for hire) excludes them except in a total loss (p11); optional IMT.23 (extra premium) covers them when the vehicle is damaged at the same time, excluding theft (p12).",
+  "must": [
+   [
+    "same time"
+   ],
+   [
+    "total loss"
+   ]
+  ],
+  "source": "p1 Section I exclusion; p11 IMT.21 special exclusions; p12 IMT.23 cover"
+ },
+ {
+  "id": "Q37",
+  "type": "text",
+  "question": "Within how many days must a life insurer settle a death claim that does not need investigation, as per the IRDAI master circular?",
+  "files": [
+   "irdai_mc_protection_of_policyholders_2024.pdf"
+  ],
+  "pages": {
+   "irdai_mc_protection_of_policyholders_2024.pdf": [
+    15
+   ]
+  },
+  "answer": "Within 15 days from the date of intimation of the claim (45 days if investigation is warranted).",
+  "must": [
+   [
+    "15 days"
+   ]
+  ],
+  "source": "Death claim, except in cases warranting investigation: Within 15 days"
+ },
+ {
+  "id": "Q38",
+  "type": "text",
+  "question": "How quickly must an insurer decide on a cashless authorization request as per the IRDAI master circular?",
+  "files": [
+   "irdai_mc_protection_of_policyholders_2024.pdf"
+  ],
+  "pages": {
+   "irdai_mc_protection_of_policyholders_2024.pdf": [
+    30
+   ]
+  },
+  "answer": "Immediately, and not more than one hour from receipt of the request.",
+  "must": [
+   [
+    "one hour",
+    "1 hour"
+   ]
+  ],
+  "source": "immediately but not more than one hour of receipt of request"
+ },
+ {
+  "id": "Q39",
+  "type": "text",
+  "question": "Within how many hours must an insurer give final discharge authorization as per the IRDAI master circular?",
+  "files": [
+   "irdai_mc_protection_of_policyholders_2024.pdf"
+  ],
+  "pages": {
+   "irdai_mc_protection_of_policyholders_2024.pdf": [
+    31
+   ]
+  },
+  "answer": "Within three hours of receiving the discharge authorization request; any extra hospital charge for delay is borne by the insurer.",
+  "must": [
+   [
+    "three hours",
+    "3 hours"
+   ]
+  ],
+  "source": "final authorization within three hours"
+ },
+ {
+  "id": "Q40",
+  "type": "text",
+  "question": "Within how many days must a surveyor submit the survey report as per the IRDAI master circular?",
+  "files": [
+   "irdai_mc_protection_of_policyholders_2024.pdf"
+  ],
+  "pages": {
+   "irdai_mc_protection_of_policyholders_2024.pdf": [
+    46
+   ]
+  },
+  "answer": "Within fifteen days of allocation; delay beyond that means Rs.500 per day paid to the claimant.",
+  "must": [
+   [
+    "fifteen days",
+    "15 days"
+   ]
+  ],
+  "source": "submit the survey report to the insurer within fifteen days of allocation"
+ },
+ {
+  "id": "Q41",
+  "type": "no_insurer",
+  "question": "What does co-payment mean in health insurance?",
+  "files": [
+   "*"
+  ],
+  "pages": {},
+  "answer": "A cost-sharing requirement where the insured bears a specified percentage of the admissible claim amount; it does not reduce the sum insured.",
+  "must": [
+   [
+    "percentage"
+   ]
+  ],
+  "source": "definition present in most health wordings"
+ },
+ {
+  "id": "Q42",
+  "type": "not_in_docs",
+  "question": "What is the claim settlement ratio of ICICI Lombard?",
+  "files": [],
+  "pages": {},
+  "answer": "Not in the documents.",
+  "must": [
+   [
+    "couldn't find"
+   ]
+  ],
+  "source": "no ICICI Lombard document states a claim settlement ratio"
+ },
+ {
+  "id": "Q43",
+  "type": "not_in_docs",
+  "question": "What is the claim settlement ratio of Care Health?",
+  "files": [],
+  "pages": {},
+  "answer": "Not in the documents.",
+  "must": [
+   [
+    "couldn't find"
+   ]
+  ],
+  "source": "the Care Supreme document does not state a claim settlement ratio"
+ }
+]
