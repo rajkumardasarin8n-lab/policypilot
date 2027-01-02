@@ -1,0 +1,29 @@
+# Keeps the demo's free services awake enough (D89):
+# every 3 days, call the live API's deep health check. That wakes the Render API and runs one tiny query,
+# so the free Supabase project never reaches a week without activity (it pauses after about a week).
+# Needs the repository variable POLICYPILOT_API_URL (Settings -> Secrets and variables -> Actions -> Variables).
+name: keep-alive
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *"       # 03:17 UTC on every 3rd day of the month
+  workflow_dispatch:             # also a "Run workflow" button, to test it by hand
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.POLICYPILOT_API_URL != '' }}
+    steps:
+      - name: Wake the API and touch the database
+        run: |
+          for attempt in 1 2 3; do
+            if curl -fsS --max-time 120 "${{ vars.POLICYPILOT_API_URL }}/health?deep=true"; then
+              echo; echo "OK"; exit 0
+            fi
+            echo "Attempt $attempt failed - waiting 30 s (a sleeping free service takes about a minute to start)"
+            sleep 30
+          done
+          exit 1

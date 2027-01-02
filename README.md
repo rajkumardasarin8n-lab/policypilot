@@ -138,6 +138,8 @@ docker compose build
 docker compose up                                         # UI http://localhost:8501 · API http://localhost:8000
 ```
 
+Deployed free on Render from `render.yaml`: every merge into `main` runs the tests on GitHub Actions, and Render deploys only if they pass. The public demo limits each visitor to 10 questions per minute and the whole demo to 300 AI questions per day. A GitHub Actions job pings `/health?deep=true` every 3 days so the free database never pauses. Free services sleep when idle, so the first question can take about a minute.
+
 Tests and evaluation:
 
 ```bash

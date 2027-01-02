@@ -1,0 +1,62 @@
+# Render Blueprint (D89): creates both PolicyPilot services from this repository, on the FREE plan.
+# Every merge into main -> GitHub Actions runs the tests -> Render deploys ONLY if they pass (checksPass).
+# Secrets are marked "sync: false": Render asks you to type them once in its dashboard. They are never in Git.
+services:
+  - type: web
+    name: policypilot-api
+    runtime: docker
+    plan: free
+    region: singapore            # closest Render region to India (Supabase and Upstash are in Mumbai)
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health     # Render switches traffic to a new version only after this answers
+    autoDeployTrigger: checksPass
+    envVars:
+      # --- secrets: typed in the Render dashboard ---
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      # --- settings (not secret) ---
+      - key: LANGFUSE_BASE_URL
+        value: https://cloud.langfuse.com
+      - key: TRACE_CONTENT
+        value: "false"           # no question/answer text leaves the app (D81)
+      - key: DB_POOL_MAX
+        value: "2"               # small free server: 2 database connections are plenty
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"              # per visitor (D89)
+      - key: DAILY_QUESTION_LIMIT
+        value: "300"             # AI questions per day for the whole demo (D89)
+
+  - type: web
+    name: policypilot-ui
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: streamlit run policypilot/ui/app.py
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: POLICYPILOT_API
+        sync: false              # the API's public address, e.g. https://policypilot-api.onrender.com
+      - key: PORT
+        value: "10000"
+      - key: STREAMLIT_SERVER_PORT
+        value: "10000"
+      - key: STREAMLIT_SERVER_ADDRESS
+        value: 0.0.0.0
+      - key: STREAMLIT_SERVER_HEADLESS
+        value: "true"
