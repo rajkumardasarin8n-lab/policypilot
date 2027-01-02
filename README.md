@@ -51,7 +51,7 @@ connection pool, Docker, and 120 automated tests.
 
 | Part | Choice |
 |---|---|
-| Embeddings | `BAAI/bge-small-en-v1.5` (384 dimensions, runs locally) |
+| Embeddings | `BAAI/bge-small-en-v1.5` (384 dimensions, runs locally on ONNX Runtime via fastembed; no PyTorch in the server) |
 | LLM | Google `gemini-3.5-flash-lite` (temperature 0), Groq `openai/gpt-oss-120b` as fallback |
 | Vector + keyword search | Supabase Postgres, pgvector (HNSW) + generated `tsvector` (GIN), BM25-style IDF weights |
 | Orchestration | LangGraph |
@@ -60,7 +60,7 @@ connection pool, Docker, and 120 automated tests.
 | Cache | Redis (Upstash) |
 | Observability | Python logging with trace ids, Langfuse |
 | Evaluation | RAGAS + a 6-dimension rubric, golden question set |
-| Packaging / CI | Docker, docker-compose, GitHub Actions, pytest |
+| Packaging / CI | Docker (no PyTorch, model baked into the image), docker-compose, GitHub Actions, pytest |
 
 ## How it works
 

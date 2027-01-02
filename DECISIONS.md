@@ -689,6 +689,17 @@ Last updated: 14 Dec 2026
 - **Git flow:** commit the full project on `feature/develop` → branch `archive/learning-journey` from that commit → cleanup commit → pull request to `main` with **Squash and merge**, so main's history is one clean commit.
 - **Verified:** on a copy without `learn/`, 120/120 tests pass; `python -m evaluation.final_eval --help` works.
 
+### D88. Embeddings on ONNX Runtime (fastembed) instead of PyTorch — same model, ~4x less memory
+- **Why:** PyTorch (a training framework, ~700 MB installed, ~1–1.5 GB RAM loaded) was in the server only to embed ONE question per request (~50 ms). It made the image big, cold starts slow, and the app too large for 512 MB free tiers (Render). Enterprises solve this with embedding APIs, shared model servers, or optimised runtimes (ONNX).
+- **What:** `embedder.py` gets two engines behind the same functions (`embed_query`, `embed_chunks`, `get_model`): `EMBED_ENGINE=onnx` (default: fastembed 0.10.1 + ONNX Runtime 1.29) or `torch` (original, sentence-transformers). Same model `BAAI/bge-small-en-v1.5`, same query prefix, CLS pooling, normalised vectors.
+  - `ONNX_MODEL=fp32` (default) registers **BAAI's own full-precision ONNX export** (`onnx/model.onnx`) in fastembed — fastembed's built-in bge-small is an 8-bit quantized file (`Qdrant/bge-small-en-v1.5-onnx-Q`), whose numbers differ slightly from the vectors stored in Supabase. `quantized` is available as an option.
+  - `count_tokens` (chunker's 450-token limit) now uses the light `tokenizers` library with bge's tokenizer — no PyTorch for ingestion's token counting either.
+  - PyTorch is imported only when the torch engine or the (off) reranker is used; a test proves importing the embedder does not import it.
+- **Docker / CI:** no PyTorch install; `fastembed` + `onnxruntime` pinned; the ONNX model is baked into the image at build time (`FASTEMBED_CACHE_PATH=/app/.fastembed`, only `embedder.py` copied first so code changes don't re-download it); GitHub Actions no longer installs torch. PyTorch stays in the laptop venv (comparison, reranker experiments).
+- **No re-indexing:** the 3,406 stored vectors stay. `evaluation/compare_embeddings.py` proves equality before switching: (1) 113 real questions ONNX vs PyTorch, (2) 200 stored chunks ONNX vs the vectors saved in Supabase, (3) a PyTorch baseline on the same rebuilt text. PASS = lowest cosine ≥ 0.995. Then the golden set with `EMBED_ENGINE=onnx` must keep retrieval at 41/41.
+- **Verified here:** 126/126 tests; with PyTorch blocked (simulated image) 116/116 non-database tests pass; package lists resolve. Not verifiable here (model download blocked in this workspace): the real vector comparison and the Docker build — both on the laptop.
+- **Workflow:** on a feature branch from main; merged only after the comparison, golden set, tests and Docker build pass.
+
 ---
 
 ## 9. Known limitations (honest list)
