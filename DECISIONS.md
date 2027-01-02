@@ -754,3 +754,17 @@ Last updated: 14 Dec 2026
 
 ## Open questions
 - (add here as they come up)
+
+## D89 — Free public deployment on Render (2 Jan 2027)
+**Decision:** Host the demo on Render's free plan (no card) as two web services from the same Dockerfile: `policypilot-api` (FastAPI) and `policypilot-ui` (Streamlit). Both are defined in `render.yaml` (a Blueprint) and deploy from `main` only after GitHub Actions passes (`autoDeployTrigger: checksPass`).
+**Why:** The ONNX image uses ~300 MB RAM, so it fits the free 512 MB. No card means no surprise bill, unlike Google Cloud (₹1,000 prepay) or AWS. Deploy-on-green means a broken commit never reaches the live link.
+**Protection added for a public link:**
+- Per-visitor limit: 10 questions per minute (HTTP 429 + Retry-After).
+- Daily cap: 300 AI questions per day for the whole demo. Cached answers don't count. This keeps the free Gemini/Groq quota safe.
+- Both limits are in memory, which is fine for one instance; they would move to Redis for several instances. Both are set to 0 (off) on the laptop and in tests.
+- Secrets are `sync: false` and typed once in the Render dashboard, never in Git. The UI service gets no secrets.
+- `/health?deep=true` runs `select 1`. `keepalive.yml` calls it every 3 days, so free Supabase never pauses (it had paused after about 10 idle days) and Render wakes up.
+**Trade-offs (say these in interviews):**
+- Free services sleep after 15 minutes idle, so the first request takes ~1 minute (cold start). The UI now says "waking up" instead of showing an error.
+- 0.1 CPU makes retrieval slower than on the laptop.
+- Render logs are kept only briefly on the free plan; Langfuse holds the traces.

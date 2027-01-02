@@ -51,6 +51,15 @@ def no_real_tracing_or_pool(monkeypatch):
     monkeypatch.setattr(db, "_pool", None)
 
 
+@pytest.fixture(autouse=True)
+def no_rate_limits(monkeypatch):
+    """Tests ask many questions quickly: limits off and counters empty, except in the rate-limit tests (D89)."""
+    from policypilot import ratelimit
+    monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "0")
+    monkeypatch.setenv("DAILY_QUESTION_LIMIT", "0")
+    ratelimit.reset()
+
+
 @pytest.fixture
 def fake_llm(monkeypatch):
     """Replace the answer model with a fake that returns a fixed text. Usage: fake_llm("The limit is 5% [1].")"""

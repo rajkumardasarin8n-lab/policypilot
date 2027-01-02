@@ -33,10 +33,13 @@ def ask_api(question: str) -> dict:
             return response.json()
         if response.status_code == 422:
             return {"status": "error", "answer": "Please type a question of 3 to 500 characters."}
+        if response.status_code == 429:                 # rate limit (D89): a friendly warning, not an error
+            return {"status": "not_found", "answer": response.json().get("detail", "Too many questions - please wait.")}
         detail = response.json().get("detail", response.text)
         return {"status": "error", "answer": f"The answer service is unavailable right now ({response.status_code}): {detail}"}
     except requests.exceptions.ConnectionError:
-        return {"status": "error", "answer": f"Cannot reach the PolicyPilot API at {API_URL}. Is uvicorn running?"}
+        return {"status": "error", "answer": "Cannot reach the answer service. If the demo was idle, it is waking up "
+                                             "(free hosting sleeps) - please try again in a minute."}
     except requests.exceptions.Timeout:
         return {"status": "error", "answer": "The API took longer than 2 minutes. Please try again."}
 
@@ -62,7 +65,8 @@ with st.sidebar:
     if api_is_up():
         st.success("API connected")
     else:
-        st.error(f"API not reachable at {API_URL}")
+        st.warning("Answer service is waking up or unreachable. On free hosting the first question "
+                   "after a quiet period can take about a minute.")
     st.subheader("Try an example")
     for i, example in enumerate(EXAMPLES):
         if st.button(example, key=f"example_{i}", use_container_width=True):

@@ -13,10 +13,10 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from policypilot import cache, db, tracing
+from policypilot import cache, db, ratelimit, tracing
 from policypilot.logging_setup import get_logger, reset_trace_id, set_trace_id, setup_logging
 from policypilot.graph.answer_graph import NOT_FOUND, SYSTEM_PROMPT, build_graph
 from policypilot.ingest.embedder import get_model
@@ -96,15 +96,31 @@ def index_state() -> str:
 
 
 @app.get("/health")
-def health():
-    return {"status": "ok", "cache": "on" if cache.is_on() else "off", "db": db.pool_stats(),
+def health(deep: bool = False):
+    """deep=true also runs one tiny database query (D89): a weekly ping with it keeps the free Supabase project
+    from pausing after a week without activity. The normal check stays instant (Docker/Render call it often)."""
+    body = {"status": "ok", "cache": "on" if cache.is_on() else "off", "db": db.pool_stats(),
             "tracing": "on" if tracing.is_on() else "off"}
+    if deep:
+        try:
+            with db.connection() as conn:
+                conn.execute("select 1")
+            body["database"] = "reachable"
+        except Exception as error:
+            log.error("step=health_deep status=error error=%s", type(error).__name__)
+            raise HTTPException(status_code=503, detail="Database not reachable")
+    return body
 
 
 @app.post("/ask", response_model=AskResponse)
-def ask(request: AskRequest):
+def ask(request: AskRequest, http: Request):
     # "def", not "async def": the pipeline is blocking (DB, model, LLM), so FastAPI runs it in a worker thread
     # and the server can still accept other requests meanwhile.
+    wait = ratelimit.check_visitor(ratelimit.visitor_id(http.headers, http.client.host if http.client else None))
+    if wait is not None:                # D89: max RATE_LIMIT_PER_MINUTE questions per visitor per minute
+        log.warning("step=request status=rate_limited retry_after_s=%d", wait)
+        raise HTTPException(status_code=429, headers={"Retry-After": str(wait)},
+                            detail=f"Too many questions - please wait {wait} seconds and try again.")
     started = time.perf_counter()
     trace_id = uuid.uuid4().hex         # 32 characters = the format Langfuse uses, so ONE id everywhere (D81)
     token = set_trace_id(trace_id)      # D79: every log line of this request now carries this id
@@ -137,8 +153,14 @@ def answer_request(request: AskRequest, started: float, trace_id: str) -> AskRes
             log_request(response, len(question))
             return response
 
+    if ratelimit.daily_cap_reached():   # D89: protects the free AI quota for the whole day
+        log.warning("step=request status=daily_cap_reached")
+        raise HTTPException(status_code=429, detail="The demo has reached today's question limit - "
+                                                    "please try again tomorrow. (Questions asked before still work.)")
     try:
         result = graph.invoke({"question": question})
+        if result.get("llm"):           # only questions that really used Gemini/Groq count toward the daily cap
+            ratelimit.count_ai_question()
     except RuntimeError as error:       # raised when BOTH Gemini and Groq fail
         log.error("step=request status=error error=%s ms=%d", type(error).__name__, elapsed_ms(started))
         raise HTTPException(status_code=503, detail=f"Answer service unavailable (trace {trace_id})")

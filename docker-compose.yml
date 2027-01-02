@@ -5,6 +5,9 @@ services:
     build: .
     image: policypilot:local
     env_file: .env                 # passwords come from your PC at start time; they are NOT inside the image
+    environment:
+      RATE_LIMIT_PER_MINUTE: "0"   # no limits on your laptop (evaluation scripts ask many questions) - D89
+      DAILY_QUESTION_LIMIT: "0"
     ports:
       - "8000:8000"
     healthcheck:                   # "healthy" only when /health answers
