@@ -1,6 +1,6 @@
 # Packages needed to ANSWER questions (API + Streamlit). Versions copied from your working .venv (pip freeze, 18 Dec 2026).
 # Not here on purpose: docling, pypdf, boto3 (ingestion only - runs on your laptop), pytest (tests only).
-# torch is installed separately in the Dockerfile (CPU-only build, much smaller).
+# No PyTorch: embeddings run on ONNX Runtime (D88). PyTorch stays on the laptop only (comparisons, reranker).
 
 # --- API ---
 fastapi==0.168.1
@@ -23,9 +23,9 @@ redis==8.2.1
 # --- tracing (optional, off without keys) ---
 langfuse==5.3.0              # D81
 
-# --- embeddings (question -> 384 numbers) ---
-sentence-transformers==6.3.0
-transformers==5.27.1
+# --- embeddings (question -> 384 numbers) - ONNX Runtime, no PyTorch (D88) ---
+fastembed==0.10.1
+onnxruntime==1.29.0
 tokenizers==0.23.3
 huggingface_hub==2.7.0
 numpy==2.4.6

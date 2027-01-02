@@ -27,9 +27,6 @@ jobs:
             requirements-docker.txt
             requirements-ci.txt
 
-      - name: Install CPU-only PyTorch (the GPU build is several GB we never use)
-        run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
-
       - name: Install packages
         run: pip install -r requirements-ci.txt
 
